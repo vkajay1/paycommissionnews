@@ -17,6 +17,7 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { PushPrompt } from "@/components/push/PushPrompt";
 import { MgidWidget } from "@/components/ads/MgidWidget";
 import { ArticleMgidAds } from "@/components/ads/ArticleMgidAds";
+import { AdsenseUnit } from "@/components/ads/AdsenseUnit";
 
 
 function NotFoundComponent() {
@@ -230,7 +231,9 @@ function RootComponent() {
           <div className="mx-auto flex w-full max-w-[1720px] items-start gap-6 xl:px-6">
             <main className="min-w-0 flex-1 pb-20 md:pb-0">
               <MgidWidget widgetId="2091791" className="px-4 sm:px-6" />
+              <AdsenseUnit kind="display" className="px-4 sm:px-6" />
               <Outlet />
+              <AdsenseUnit kind="multiplex" className="px-4 sm:px-6" />
               <MgidWidget widgetId="2091781" className="px-4 sm:px-6" />
             </main>
             <aside aria-label="Right sidebar advertisement" className="hidden w-[300px] shrink-0 xl:block">

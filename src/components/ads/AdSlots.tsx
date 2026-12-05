@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AdsenseUnit } from "./AdsenseUnit";
 
 /**
  * Loads an ad only once its placeholder scrolls near the viewport.
@@ -106,7 +107,7 @@ export function GlobalAdScripts() {
 
 /** Inline in-article banner, injected between content blocks. */
 export function InArticleAd() {
-  return <BannerAd728x90 />;
+  return <AdsenseUnit kind="in-article" />;
 }
 
 
