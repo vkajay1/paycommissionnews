@@ -1,10 +1,12 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "@tanstack/react-router";
-import { MgidWidget } from "./MgidWidget";
+import { MgidWidget, MGID_PAUSED } from "./MgidWidget";
 
 /** Covers both shared article templates and individually authored guide pages. */
 export function ArticleMgidAds() {
+  if (MGID_PAUSED) return null;
   const pathname = useLocation({ select: (location) => location.pathname });
   const [hosts, setHosts] = useState<HTMLElement[]>([]);
 

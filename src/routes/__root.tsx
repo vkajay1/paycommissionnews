@@ -119,10 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
-      {
-        async: true,
-        src: "https://jsc.mgid.com/site/1108054.js",
-      },
+      // MGID PAUSED: { async: true, src: "https://jsc.mgid.com/site/1108054.js" },
       {
         type: "text/javascript",
         children: `(function(){try{var t=localStorage.getItem('cpc-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,

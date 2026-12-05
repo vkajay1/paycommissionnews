@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/rules-of-hooks */
+export const MGID_PAUSED = true;
 import { useEffect, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
 
@@ -13,6 +15,7 @@ export function MgidWidget({
   className?: string;
   mobileOnly?: boolean;
 }) {
+  if (MGID_PAUSED) return null;
   const pathname = useLocation({ select: (location) => location.pathname });
   const [isMobile, setIsMobile] = useState(false);
 
