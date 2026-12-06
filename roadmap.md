@@ -7,3 +7,4 @@
 - [x] Add MGID widget 2091957 at requested homepage sections, mobile calculator gaps, article paragraph gaps and before FAQs; verify desktop and mobile.
 - [x] Pause all MGID ads sitewide.
 - [x] Add AdSense display, in-article and multiplex units sitewide.
+- [x] Add Google sidebar ads and section-boundary ads sitewide; verify articles, navigation and mobile layouts.

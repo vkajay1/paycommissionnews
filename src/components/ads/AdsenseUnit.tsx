@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
 
 const CLIENT = "ca-pub-3146184997876133";
@@ -14,6 +14,10 @@ const SLOTS: Record<Kind, string> = {
 /** Google AdSense unit; the loader script is included once in the root head. */
 export function AdsenseUnit({ kind, className = "" }: { kind: Kind; className?: string }) {
   const pathname = useLocation({ select: (l) => l.pathname });
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  // Google scans all matching ins nodes; expose each only after its own hydration.
+  if (!mounted) return null;
   return <AdsenseIns key={`${pathname}-${kind}`} kind={kind} className={className} />;
 }
 
@@ -22,12 +26,27 @@ function AdsenseIns({ kind, className }: { kind: Kind; className: string }) {
   useEffect(() => {
     const el = ref.current;
     if (!el || el.getAttribute("data-adsbygoogle-status")) return;
-    try {
-      const w = window as Window & { adsbygoogle?: unknown[] };
-      (w.adsbygoogle = w.adsbygoogle || []).push({});
-    } catch {
-      /* ad blocked or unavailable */
-    }
+    let queued = false;
+    const load = () => {
+      if (queued || !el.isConnected || el.getBoundingClientRect().width <= 0) return;
+      queued = true;
+      try {
+        const w = window as Window & { adsbygoogle?: unknown[] };
+        (w.adsbygoogle = w.adsbygoogle || []).push({});
+      } catch {
+        /* ad blocked or unavailable */
+      }
+    };
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) load();
+    }, { rootMargin: "300px" });
+    observer.observe(el);
+    const resize = new ResizeObserver(() => {
+      const bounds = el.getBoundingClientRect();
+      if (bounds.top < window.innerHeight + 300 && bounds.bottom > -300) load();
+    });
+    resize.observe(el);
+    return () => { observer.disconnect(); resize.disconnect(); };
   }, []);
 
   const props =
